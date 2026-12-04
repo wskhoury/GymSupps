@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple dumbbell / fitness icon -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,50 h12 v8 h-12 z M66,50 h12 v8 h-12 z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,46 h24 v16 h-24 z"/>
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,42 h8 v24 h-8 z M66,42 h8 v24 h-8 z"/>
+</vector>
