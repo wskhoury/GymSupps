@@ -180,8 +180,6 @@ private fun ExerciseCard(
     var showAddSet by remember {
         mutableStateOf(false)
     }
-    var showEdit1RM by remember { mutableStateOf(false) }
-    var showAddSet by remember { mutableStateOf(false) }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
