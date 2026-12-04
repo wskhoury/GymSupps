@@ -209,8 +209,25 @@ private fun ExerciseCard(
                 }
             }
 
-            // TEMPORARY TEST: Percentage selector disabled
-            // to investigate the crash after saving a 1RM.
+            // Percentage selector
+            if (oneRepMax != null) {
+                val suggestedWeight = oneRepMax * selectedPercentage / 100f
+            
+                Text(
+                    text = "Suggestion: $selectedPercentage% = ${suggestedWeight.toInt()} lb",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            
+                Slider(
+                    value = selectedPercentage.toFloat(),
+                    onValueChange = { onPercentageChange(it.toInt()) },
+                    valueRange = 50f..95f,
+                    steps = 8,
+                    modifier = Modifier.padding(horizontal = 4.dp)
+                )
+            }
+                        
 
             // Sets
             sets.forEach { set ->
