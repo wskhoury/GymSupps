@@ -169,8 +169,17 @@ private fun ExerciseCard(
     var selectedPercentage by rememberSaveable(exercise.id) {
         mutableIntStateOf(80)
     }
-    {
-    val sets by viewModel.getSets(exercise.id).collectAsState(initial = emptyList())
+
+    val sets by viewModel.getSets(exercise.id)
+        .collectAsState(initial = emptyList())
+
+    var showEdit1RM by remember {
+        mutableStateOf(false)
+    }
+
+    var showAddSet by remember {
+        mutableStateOf(false)
+    }
     var showEdit1RM by remember { mutableStateOf(false) }
     var showAddSet by remember { mutableStateOf(false) }
 
