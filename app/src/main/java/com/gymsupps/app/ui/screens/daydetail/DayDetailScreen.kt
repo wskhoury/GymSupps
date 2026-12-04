@@ -21,6 +21,7 @@ import com.gymsupps.app.data.entities.ExerciseSet
 import com.gymsupps.app.ui.viewmodel.DayDetailViewModel
 import com.gymsupps.app.util.DateUtils
 import java.time.LocalDate
+import androidx.compose.runtime.saveable.rememberSaveable
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -40,7 +41,6 @@ fun DayDetailScreen(
 
     var showMusclePicker by remember { mutableStateOf(false) }
     var showAddExercise by remember { mutableStateOf(false) }
-    var selectedPercentage by remember { mutableStateOf(80) }
 
     val localDate = remember(date) { DateUtils.fromIso(date) }
 
@@ -121,13 +121,11 @@ fun DayDetailScreen(
             }
 
             items(exercises, key = { it.id }) { exercise ->
-                ExerciseCard(
-                    exercise = exercise,
-                    oneRepMax = oneRepMaxes[exercise.name],
-                    selectedPercentage = selectedPercentage,
-                    onPercentageChange = { selectedPercentage = it },
-                    viewModel = viewModel
-                )
+            ExerciseCard(
+                exercise = exercise,
+                oneRepMax = oneRepMaxes[exercise.name],
+                viewModel = viewModel
+            )
             }
 
             item { Spacer(modifier = Modifier.height(80.dp)) }
@@ -166,10 +164,12 @@ fun DayDetailScreen(
 private fun ExerciseCard(
     exercise: Exercise,
     oneRepMax: Float?,
-    selectedPercentage: Int,
-    onPercentageChange: (Int) -> Unit,
     viewModel: DayDetailViewModel
 ) {
+    var selectedPercentage by rememberSaveable(exercise.id) {
+        mutableIntStateOf(80)
+    }
+    {
     val sets by viewModel.getSets(exercise.id).collectAsState(initial = emptyList())
     var showEdit1RM by remember { mutableStateOf(false) }
     var showAddSet by remember { mutableStateOf(false) }
@@ -221,7 +221,7 @@ private fun ExerciseCard(
             
                 Slider(
                     value = selectedPercentage.toFloat(),
-                    onValueChange = { onPercentageChange(it.toInt()) },
+                    onValueChange = { selectedPercentage = it.toInt() },
                     valueRange = 50f..95f,
                     steps = 8,
                     modifier = Modifier.padding(horizontal = 4.dp)
