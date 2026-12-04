@@ -209,21 +209,8 @@ private fun ExerciseCard(
                 }
             }
 
-            // Percentage selector
-            if (oneRepMax != null) {
-                Text(
-                    "Suggestion: $selectedPercentage% = %.0f lb".format(oneRepMax * selectedPercentage / 100f),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-                Slider(
-                    value = selectedPercentage.toFloat(),
-                    onValueChange = { onPercentageChange(it.toInt()) },
-                    valueRange = 50f..95f,
-                    steps = 8,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
-            }
+            // TEMPORARY TEST: Percentage selector disabled
+            // to investigate the crash after saving a 1RM.
 
             // Sets
             sets.forEach { set ->
